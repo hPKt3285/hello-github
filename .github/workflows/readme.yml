@@ -2,7 +2,15 @@ name: README checks
 
 on:
   push:
+    paths:
+      - 'README.md'
+      - 'scripts/**'
+      - '.github/workflows/readme.yml'
   pull_request:
+    paths:
+      - 'README.md'
+      - 'scripts/**'
+      - '.github/workflows/readme.yml'
 
 jobs:
   readme:

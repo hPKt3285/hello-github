@@ -29,9 +29,10 @@ bash scripts/check-readme.sh
 
 ## Continuous integration
 
-[`.github/workflows/readme.yml`](.github/workflows/readme.yml) runs on every push and
-pull request. It checks that the README exists, still has a title and at least one
-section, and contains no trailing whitespace. The checks themselves live in
+[`.github/workflows/readme.yml`](.github/workflows/readme.yml) runs on pushes and pull
+requests that touch `README.md`, `scripts/**` or the workflow file itself; changes to
+anything else start no run at all. It checks that the README exists, still has a title and
+at least one section, and contains no trailing whitespace. The checks themselves live in
 [`scripts/check-readme.sh`](scripts/check-readme.sh), so CI and a local run execute the
 same code instead of two copies that drift apart. The workflow is deliberately small — it
 is a place to learn how Actions reports failures, not a real test suite.
